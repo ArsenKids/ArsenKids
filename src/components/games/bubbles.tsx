@@ -18,7 +18,7 @@ export default function BubblesGame(){
           const randomDeg = Math.floor(Math.random()*360)+1;
           const left = Math.abs(Math.floor(Math.random()*window.innerWidth)-150);
           const sizes = ["size-28", "size-32", "size-40", "size-36", "size-44", "size-48"]
-          bubble.className = cn("absolute bottom-0 z-10 bg-[url('https://arsengabrielyan.github.io/ArsenKids/images/bubble.png')] bg-no-repeat bg-center bg-cover",sizes[Math.floor(Math.random()*sizes.length)]);
+          bubble.className = cn("absolute bottom-0 z-10 bg-[url('https://arsen-2005.github.io/ArsenKids/images/bubble.png')] bg-no-repeat bg-center bg-cover",sizes[Math.floor(Math.random()*sizes.length)]);
           bubble.style.left = `${left}px`
           bubble.style.filter = `hue-rotate(${randomDeg}deg)`
           return bubble

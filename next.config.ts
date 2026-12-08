@@ -18,7 +18,7 @@ const withNextIntl = createNextIntlPlugin({
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
-      new URL("https://arsengabrielyan.github.io/ArsenKids/images/**")
+      new URL("https://arsen-2005.github.io/ArsenKids/images/**")
     ]
   }
 };
