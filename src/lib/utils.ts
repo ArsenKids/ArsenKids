@@ -7,7 +7,7 @@ import { LangCodeType } from "@/i18n/types";
 
 export function absoluteCDN(type: "sounds" | "pdf" | "images" | "music" | "data", path: `/${string}`){
   if(!type) throw new Error("Specify the resource type")
-  const baseURL = `https://arsen-2005.github.io/ArsenKids/${type}`;
+  const baseURL = `https://arsenkids.github.io/cdn/${type}`;
   return `${baseURL}${path}`
 }
 
