@@ -18,7 +18,7 @@ export default function Footer(){
                          <Link href="https://www.youtube.com/channel/UCjc4z_ffsAv44VGfh6EjgWQ"><SiYoutube className="size-6"/></Link>
                     </Button>
                     <Button variant="ghost" asChild className="text-blue-500 size-10 rounded-sm" title={t("github-link")}>
-                         <Link href="https://github.com/Arsen-2005/ArsenKids"><SiGithub className="size-6"/></Link>
+                         <Link href="https://github.com/ArsenKids/ArsenKids"><SiGithub className="size-6"/></Link>
                     </Button>
                </div>
           </footer>
