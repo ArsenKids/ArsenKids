@@ -3,9 +3,7 @@ import { Messages } from "@/i18n/types";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from 'next-intl/plugin';
 
-const exclusions = new Set<Messages>(["words"]);
-
-const messagePaths = locales.flatMap(locale=>messages.filter(val=>!exclusions.has(val)).map(msg=>
+const messagePaths = locales.flatMap(locale=>messages.map(msg=>
   `./i18n/${locale}/${msg}.json`
 ))
 
