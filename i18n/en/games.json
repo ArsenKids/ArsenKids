@@ -21,6 +21,9 @@
           "title": "Bubbles",
           "bubblesPopped": "You have popped {popCount, number} bubbles"
      },
+     "guess-word": {
+          "title": "Guess the word"
+     },
      "build-snowman": {
           "title": "Build the Snowman",
           "music": {

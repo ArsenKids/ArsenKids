@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { ICard } from "../types";
 import { absoluteCDN } from "../utils";
+import { WordsListType } from "../types/games";
 
 export const getLearningSheets = cache(async (): Promise<ICard<"download">[]> => {
      try {
@@ -20,5 +21,22 @@ export const getGames = cache(async (type: "christmas" | "original" = "original"
           return data.filter((game): game is ICard<"game"> => game !== null);
      } catch {
           return []
+     }
+})
+export const getWords = cache(async(): Promise<WordsListType> => {
+     try {
+          const res = await fetch(absoluteCDN("data","/words.json"));
+          if(!res.ok) return {
+               easy: { en: [], ru: [], hy: [] },
+               medium: { en: [], ru: [], hy: [] },
+               hard: { en: [], ru: [], hy: [] }
+          }
+          return await res.json();
+     } catch {
+          return {
+               easy: { en: [], ru: [], hy: [] },
+               medium: { en: [], ru: [], hy: [] },
+               hard: { en: [], ru: [], hy: [] }
+          }
      }
 })

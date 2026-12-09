@@ -21,6 +21,9 @@
           "title": "Пузырки",
           "bubblesPopped": "Вы лопнули {popCount, number} пузырей"
      },
+     "guess-word": {
+          "title": "Угадай слово"
+     },
      "build-snowman": {
           "title": "Построить снеговика",
           "music": {

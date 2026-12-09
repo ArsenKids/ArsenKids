@@ -18,13 +18,18 @@ import { getWordGuesserSchema } from "@/lib/schemas";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "../shadcn-ui/form";
 import { toast } from "sonner";
 import { Badge } from "../ui/badge";
-import { getWords, makeScrambled } from "@/lib/helpers/guesser.game";
-import { useTranslations } from "next-intl";
+import { makeScrambled } from "@/lib/helpers/guesser.game";
+import { useLocale, useTranslations } from "next-intl";
+import { LangCodeType } from "@/i18n/types";
 
-export default function GuessWordGame(){
+interface GuessWordGameProps{
+     words: Record<"easy" | "medium" | "hard", Record<LangCodeType,string[]>>
+}
+export default function GuessWordGame({words}: GuessWordGameProps){
      const [gameState,setGameState] = useState<IGuessWordState>(INITIAL_GUESS_WORD_STATE);
      const validationMsg = useTranslations("validation");
      const t = useTranslations("guess-word");
+     const locale = useLocale()
      const buttonText = useTranslations("buttons");
      const diffTxt = useTranslations("difficulties")
      const updateState = (overrides: Partial<IGuessWordState>) => 
@@ -50,8 +55,17 @@ export default function GuessWordGame(){
                correctCount: isCorrect && prev.hintCount <= 2 ? prev.correctCount + 1 : prev.correctCount
           })
      }
+     const getWordsList = (difficulty: GameDifficulty) => {
+          if(!difficulty) return []
+          if(difficulty === "mixed") return [
+               ...words.easy[locale],
+               ...words.medium[locale],
+               ...words.hard[locale]
+          ];
+          return words[difficulty][locale]
+     }
      const start = useCallback((difficulty: GameDifficulty)=>{
-          const words = getWords(difficulty,t)
+          const words = getWordsList(difficulty)
           const word = words[Math.floor(Math.random()*words.length)];
           if(gameState.correctCount===10) playSound(AUDIO.start,validationMsg("soundError"));
           const prev = Object.assign({}, gameState)

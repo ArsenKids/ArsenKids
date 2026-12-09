@@ -21,6 +21,9 @@
           "title": "Պղպջակներ",
           "bubblesPopped": "Դուք պայթեցրել եք {popCount, number} պղպջակ"
      },
+     "guess-word": {
+          "title": "Գուշակիր բառը"
+     },
      "build-snowman": {
           "title": "Պատրաստիր ձնեմարդ",
           "music": {

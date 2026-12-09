@@ -1,3 +1,4 @@
+import { LangCodeType } from "@/i18n/types";
 import { MemoryGameLinks, Operators, SnowmanItems } from "./enums";
 
 // General
@@ -18,6 +19,7 @@ export interface IPuzzleType{
 }
 export type AmazingMathOperator = "+" | "-" | "*";
 export type OperatorType = keyof typeof Operators
+export type WordsListType = Record<"easy" | "medium" | "hard", Record<LangCodeType,string[]>>
 
 // Tic Tac Toe
 export enum TicTacToeState{

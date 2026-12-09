@@ -9,15 +9,14 @@ export const languages = [
 export const messages = [
      "common",
      "games",
-     "website",
-     "words"
+     "website"
 ] as const
 
 export const locales: LangCodeType[] = languages.map(lang=>lang.code);
 export const defaultLocale: LangCodeType = "hy";
 
 export async function loadMessages(locale: LangCodeType): Promise<MessageSchema>{
-     const [common, games, website, words] = await Promise.all(
+     const [common, games, website] = await Promise.all(
           messages.map(msg=>
                import(`../../i18n/${locale}/${msg}.json`).then(m=>m.default)
           )
@@ -26,6 +25,5 @@ export async function loadMessages(locale: LangCodeType): Promise<MessageSchema>
           ...common,
           ...games,
           ...website,
-          ...words
      }
 }
