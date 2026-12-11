@@ -26,7 +26,7 @@ export function DownloadCard({data}: CardProps<"download">){
           <div className="min-w-66 w-full max-w-80 border rounded-md shadow-lg bg-card text-card-foreground p-2 flex flex-col justify-between">
                <div className="relative min-h-[440px]">
                     <Image
-                         src={`/downloads/${locale}/${data.imageName}`}
+                         src={absoluteCDN("images",`/downloads/${locale}/${data.imageName}`)}
                          alt={data.downloadName}
                          width={IMAGE_SIZES.download.width}
                          height={IMAGE_SIZES.download.height}
@@ -57,7 +57,7 @@ export function GameCard({data}: CardProps<"game">){
           <div className="min-w-66 w-full max-w-80 border rounded-md shadow-lg bg-card text-card-foreground p-2 flex flex-col justify-between">
                <div className="relative w-full">
                     <Image
-                         src={data.hasLocale ? `/games/${data.imageName}/${locale}.webp` : `/games/${data.imageName}.webp`}
+                         src={absoluteCDN("images",data.hasLocale ? `/games/${data.imageName}/${locale}.webp` : `/games/${data.imageName}.webp`)}
                          alt={data.gameName}
                          width={IMAGE_SIZES.game.width}
                          height={IMAGE_SIZES.game.height}
