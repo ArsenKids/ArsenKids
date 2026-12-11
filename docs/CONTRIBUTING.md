@@ -1,5 +1,5 @@
 <p align="center">
-     <img src="https://raw.githubusercontent.com/ArsenKids/ArsenKids/refs/heads/main/.github/logo-main.png" alt="ArsenKids" width="510" height="120"/>
+     <img src="https://raw.githubusercontent.com/ArsenKids/arsenkids.github.io/refs/heads/main/.github/logo-main.png" alt="ArsenKids" width="510" height="120"/>
 </p>
 <h1 align="center">Contributing ArsenKids</h1>
 
@@ -56,7 +56,7 @@ feat: add bulk idea selection feature
 ## 📦 Development Setup
 1. Fork the repository and clone your fork:
       ```bash
-      git clone https://github.com/ArsenKids/ArsenKids.git
+      git clone https://github.com/ArsenKids/arsenkids.github.io.git
       cd ArsenKids
       ```
 2. Install dependencies:
@@ -135,11 +135,11 @@ Take a deep breath, enjoy the process — and let’s make something beautiful t
 
 Thanks for making ArsenKids better!
 
-[armenian-base-json]: https://github.com/ArsenKids/ArsenKids/blob/main/i18n/hy
-[english-base-json]: https://github.com/ArsenKids/ArsenKids/blob/main/i18n/en
-[issues-url]: https://github.com/ArsenKids/ArsenKids/issues
-[new-feature-request-url]: https://github.com/ArsenKids/ArsenKids/issues/new?assignees=&labels=&template=feature_request.md&title=
-[code-of-conduct-url]: https://github.com/ArsenKids/ArsenKids/blob/main/CODE_OF_CONDUCT.md
+[armenian-base-json]: https://github.com/ArsenKids/arsenkids.github.io/blob/main/i18n/hy
+[english-base-json]: https://github.com/ArsenKids/arsenkids.github.io/blob/main/i18n/en
+[issues-url]: https://github.com/ArsenKids/arsenkids.github.io/issues
+[new-feature-request-url]: https://github.com/ArsenKids/arsenkids.github.io/issues/new?assignees=&labels=&template=feature_request.md&title=
+[code-of-conduct-url]: https://github.com/ArsenKids/arsenkids.github.io/blob/main/CODE_OF_CONDUCT.md
 
 > GitHub [@Arsen-2005](https://github.com/Arsen-2005)  · 
 > [Arsen's Website](https://arsen-2005.github.io)

@@ -1,14 +1,14 @@
 <p align="center">
-     <img src="https://raw.githubusercontent.com/ArsenKids/ArsenKids/refs/heads/main/.github/logo-main.png" alt="ArsenKids" width="510" height="120"/>
+     <img src="https://raw.githubusercontent.com/ArsenKids/arsenkids.github.io/refs/heads/main/.github/logo-main.png" alt="ArsenKids" width="510" height="120"/>
 </p>
 <h1 align="center">ArsenKids</h1>
 <p align="center">A standalone educational project with exciting games that make learning fun for children of the new generation</p>
 <p align="center">
      <a href="https://arsenkids.github.io/">View Demo</a>
      &nbsp;&middot;&nbsp;
-     <a href="https://github.com/ArsenKids/ArsenKids/issues/new?assignees=&labels=&template=bug_report.md&title=">Report bug</a>
+     <a href="https://github.com/ArsenKids/arsenkids.github.io/issues/new?assignees=&labels=&template=bug_report.md&title=">Report bug</a>
      &nbsp;&middot;&nbsp;
-     <a href="https://github.com/ArsenKids/ArsenKids/issues/new?assignees=&labels=&template=feature_request.md&title=">Request Feature</a>
+     <a href="https://github.com/ArsenKids/arsenkids.github.io/issues/new?assignees=&labels=&template=feature_request.md&title=">Request Feature</a>
 </p>
 
 ![Version][version-shield]
@@ -76,27 +76,27 @@ Distributed under the MIT License. See [LICENSE.md][license-url] for more inform
 > [Arsen's Website][personal-site-url]
 
 <!-- Markdown stats links -->
-[star-history-chart]: https://api.star-history.com/svg?repos=ArsenKids/ArsenKids&type=Date
-[star-history-url]: https://api.star-history.com/svg?repos=ArsenKids/ArsenKids&type=Date
-[contributors-shield]: https://img.shields.io/github/contributors/ArsenKids/ArsenKids.svg?style=for-the-badge
-[contributors-url]: https://github.com/ArsenKids/ArsenKids/graphs/contributors
-[top-contributors]: https://contrib.rocks/image?repo=ArsenKids/ArsenKids
-[forks-shield]: https://img.shields.io/github/forks/ArsenKids/ArsenKids.svg?style=for-the-badge
-[forks-url]: https://github.com/ArsenKids/ArsenKids/network/members
-[stars-shield]: https://img.shields.io/github/stars/ArsenKids/ArsenKids.svg?style=for-the-badge
-[stars-url]: https://github.com/ArsenKids/ArsenKids/stargazers
-[issues-shield]: https://img.shields.io/github/issues/ArsenKids/ArsenKids.svg?style=for-the-badge
-[issues-url]: https://github.com/ArsenKids/ArsenKids/issues
-[license-shield]: https://img.shields.io/github/license/ArsenKids/ArsenKids?style=for-the-badge
-[license-url]: https://github.com/ArsenKids/ArsenKids/blob/main/LICENSE.md
-[created-at-shield]: https://img.shields.io/github/created-at/ArsenKids/ArsenKids?style=for-the-badge
-[repo-size-shield]: https://img.shields.io/github/repo-size/ArsenKids/ArsenKids?style=for-the-badge
-[code-of-conduct-url]: https://github.com/ArsenKids/ArsenKids/blob/main/CODE_OF_CONDUCT.md
-[contributing-url]: https://github.com/ArsenKids/ArsenKids/blob/main/CONTRIBUTING.md
-[changelog-url]: https://github.com/ArsenKids/ArsenKids/blob/main/CHANGELOG.md
+[star-history-chart]: https://api.star-history.com/svg?repos=ArsenKids/arsenkids.github.io&type=Date
+[star-history-url]: https://api.star-history.com/svg?repos=ArsenKids/arsenkids.github.io&type=Date
+[contributors-shield]: https://img.shields.io/github/contributors/ArsenKids/arsenkids.github.io.svg?style=for-the-badge
+[contributors-url]: https://github.com/ArsenKids/arsenkids.github.io/graphs/contributors
+[top-contributors]: https://contrib.rocks/image?repo=ArsenKids/arsenkids.github.io
+[forks-shield]: https://img.shields.io/github/forks/ArsenKids/arsenkids.github.io.svg?style=for-the-badge
+[forks-url]: https://github.com/ArsenKids/arsenkids.github.io/network/members
+[stars-shield]: https://img.shields.io/github/stars/ArsenKids/arsenkids.github.io.svg?style=for-the-badge
+[stars-url]: https://github.com/ArsenKids/arsenkids.github.io/stargazers
+[issues-shield]: https://img.shields.io/github/issues/ArsenKids/arsenkids.github.io.svg?style=for-the-badge
+[issues-url]: https://github.com/ArsenKids/arsenkids.github.io/issues
+[license-shield]: https://img.shields.io/github/license/ArsenKids/arsenkids.github.io?style=for-the-badge
+[license-url]: https://github.com/ArsenKids/arsenkids.github.io/blob/main/LICENSE.md
+[created-at-shield]: https://img.shields.io/github/created-at/ArsenKids/arsenkids.github.io?style=for-the-badge
+[repo-size-shield]: https://img.shields.io/github/repo-size/ArsenKids/arsenkids.github.io?style=for-the-badge
+[code-of-conduct-url]: https://github.com/ArsenKids/arsenkids.github.io/blob/main/CODE_OF_CONDUCT.md
+[contributing-url]: https://github.com/ArsenKids/arsenkids.github.io/blob/main/CONTRIBUTING.md
+[changelog-url]: https://github.com/ArsenKids/arsenkids.github.io/blob/main/CHANGELOG.md
 [website-url]: https://arsenkids.github.io/
-[version-shield]: https://img.shields.io/github/package-json/v/ArsenKids/ArsenKids?style=for-the-badge
-[vercel-stats-shield]: https://vercelbadge.vercel.app/api/ArsenKids/ArsenKids?style=for-the-badge
+[version-shield]: https://img.shields.io/github/package-json/v/ArsenKids/arsenkids.github.io?style=for-the-badge
+[vercel-stats-shield]: https://vercelbadge.vercel.app/api/ArsenKids/arsenkids.github.io?style=for-the-badge
 
 <!-- Languages -->
 [nextjs-shield]: https://img.shields.io/badge/next%20js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white
