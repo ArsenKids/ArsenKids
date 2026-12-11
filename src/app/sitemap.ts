@@ -1,7 +1,6 @@
 import { MetadataRoute } from "next";
 import { CHRISTMAS_PUZZLE_LINKS, PAIRS_LINKS, PUZZLE_LINKS } from "@/lib/constants";
 import { absoluteURL } from "@/lib/utils";
-import { locales } from "@/i18n/config";
 import { getGames } from "@/lib/helpers/data";
 
 export const dynamic = "force-static"
@@ -30,15 +29,6 @@ export default async function Sitemap(): Promise<MetadataRoute.Sitemap> {
                lastModified: new Date(),
                changeFrequency: "weekly",
                priority,
-               alternates: {
-                    languages: {
-                        "x-default": absoluteURL(route),
-                         ...Object.fromEntries(locales.map((locale) => [
-                              locale,
-                              absoluteURL(route)
-                         ])
-                   )}
-               }
           }
      })
 }
