@@ -1,13 +1,15 @@
 import { CHRISTMAS_MUSIC } from "@/lib/constants/maps";
 import { absoluteCDN } from "@/lib/utils";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 export default function useAudio(isStarted: boolean){
      const [isMusicOn, setIsMusicOn] = useState(false);
      const [currMusic, setCurrMusic] = useState("");
-     const t = useTranslations("build-snowman")
+     const {t} = useTranslation("christmas-games",{
+          keyPrefix: "build-snowman"
+     })
      const audioRef = useRef<HTMLAudioElement | null>(null);
      const setMusic = (i: number) => {
           const currMusic = CHRISTMAS_MUSIC[i];

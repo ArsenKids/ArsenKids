@@ -10,13 +10,17 @@ import { Button } from "../ui/button";
 import { GameMessageType, OperatorType } from "@/lib/types/games";
 import Logo from "../logo";
 import { Share2 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 import { Operators } from "@/lib/types/enums";
 
 export default function MathGame(){
-     const t = useTranslations("math");
-     const buttonText = useTranslations("buttons");
-     const validationMsg = useTranslations("validation")
+     const {t} = useTranslation("games",{
+          keyPrefix: "math"
+     });
+     const {t: buttonText} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     });
+     const {t: validationMsg} = useTranslation("validation")
      const [mode,setMode] = useState<OperatorType>("addition");
      const [state,setState] = useState({q1:0,q2:0,answers:[0,0,0]});
      const [msgType, setMsgType] = useState<GameMessageType>("");

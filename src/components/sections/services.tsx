@@ -2,18 +2,12 @@
 import SiteSection from "../ui/site-section"
 import { SERVICES } from "@/lib/constants/card-data"
 import { ServiceCard } from "../ui/card"
-import { useTranslations } from "next-intl"
-import { useCallback } from "react"
-import { Services } from "@/lib/types/enums"
+import { useTranslation } from "react-i18next"
 
 export default function ServicesSection(){
-     const t = useTranslations("services");
-     const buttonText = useTranslations("buttons")
-     const cardButtonText = useCallback((serviceType: Services)=>
-          serviceType==="about" ? buttonText("learnMore") :
-          serviceType==="downloads" ? t("downloads.title"):
-          serviceType==="games" ? buttonText("playGameAlt") : buttonText("watch")
-     ,[buttonText,t])
+     const {t} = useTranslation("website",{
+          keyPrefix: "services"
+     });
      return (
           <SiteSection id="services">
                <div className="relative w-full flex items-center justify-center flex-col">

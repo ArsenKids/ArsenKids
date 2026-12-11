@@ -1,49 +1,22 @@
 {
-     "games": {
-          "metaTitle": "Games",
-          "metaDesc": "Intellectual and interesting games from ArsenKids",
-          "title": "Games from ArsenKids",
-          "desc": "Here you'll play interesting and intellectual games.",
-          "startPlaying": "Start Playing",
-          "filters": {
-               "all": "All",
-               "puzzle": "Logical",
-               "math": "Mathematical",
-               "entertainment": "Entertainment"
-          },
-          "allGames": "All Games"
+     "metaTitle": "Games",
+     "metaDesc": "Intellectual and interesting games from ArsenKids",
+     "title": "Games from ArsenKids",
+     "desc": "Here you'll play interesting and intellectual games.",
+     "startPlaying": "Start Playing",
+     "filters": {
+          "all": "All",
+          "puzzle": "Logical",
+          "math": "Mathematical",
+          "entertainment": "Entertainment"
      },
-     "christmas-games": {
-          "title": "Christmas Games",
-          "desc": "Choose any game"
-     },
+     "allGames": "All Games",
      "bubbles": {
           "title": "Bubbles",
-          "bubblesPopped": "You have popped {popCount, number} bubbles"
+          "bubblesPopped": "You have popped {{popCount}} bubbles"
      },
      "guess-word": {
           "title": "Guess the word"
-     },
-     "build-snowman": {
-          "title": "Build the Snowman",
-          "music": {
-               "title": "Music",
-               "desc": "Music from YouTube Audio Library",
-               "indicator": "Music: {musicDetails}",
-               "turnOn": "Play music",
-               "turnOff": "Pause music",
-               "switchMusic": "Switch the music"
-          },
-          "parts": {
-               "eye": "Eyes",
-               "nose": "Nose",
-               "mouth": "Mouth",
-               "hat": "Hat",
-               "hand": "Hands",
-               "button": "Buttons"
-          },
-          "snowmanSuccess": "The completed snowman has been downloaded. Merry Christmas and a Happy New Year.",
-          "snowmanError": "The snowman download failed. Please try again later."
      },
      "guess-number": {
           "title": "Memorize the numbers"
@@ -64,14 +37,14 @@
           "draw": "It's a tie",
           "xWinner": "X Won",
           "oWinner": "O Won",
-          "upNext": "Up Next: {player}",
-          "difficulty": "Difficulty: {difficulty}",
+          "upNext": "Up Next: {{player}}",
+          "difficulty": "Difficulty: {{difficulty}}",
           "1Player": "1 Player",
           "2Players": "2 Players"
      },
      "memory": {
           "title": "Match the Pairs",
-          "gameTitle": "{title} - Match the Pairs",
+          "gameTitle": "{{title}} - Match the Pairs",
           "pairs": {
                "birds": "Birds",
                "domesticAnimals": "Domestic Animals",
@@ -85,15 +58,14 @@
                "solarSystem": "Solar System",
                "christmas": "Christmas"
           },
-          "topic": "Topic: {title}",
-          "score": "Score: {score, number}",
-          "turns": "Turns: {turns, number}",
+          "topic": "Topic: {{title}}",
+          "score": "Score: {{score}}",
+          "turns": "Turns: {{turns}}",
           "chooseTopic": "Choose a topic"
      },
      "puzzle": {
           "title": "Puzzle \"Shapes\"",
-          "gameTitle": "Puzzle \"{title}\"",
-          "christmasTitle": "Puzzle \"Christmas\"",
+          "gameTitle": "Puzzle \"{{title}}\"",
           "games": {
                "circle": "Circle",
                "diamond": "Diamond",
@@ -107,17 +79,6 @@
                "star": "Star",
                "trapezoid": "Trapezoid",
                "triangle": "Triangle"
-          },
-          "christmas-games": {
-               "bell": "Bells",
-               "christmas-tree": "Christmas Tree",
-               "gift": "Presents",
-               "ornament": "Ornament",
-               "reindeer": "Reindeer",
-               "santa": "Santa Claus",
-               "sleigh": "Sleigh",
-               "snowman": "Snowman",
-               "stocking": "Stockings"
           },
           "showNum": "Show numbers",
           "chooseImage": "Choose any picture",

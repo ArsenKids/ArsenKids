@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import SiteSection from "@/components/ui/site-section";
 import { getBackgroundImage, isChristmas } from "@/lib/helpers";
 import { cn } from "@/lib/utils";
-import {Link} from "@/i18n/navigation";
+import Link from "next/link"
 
 interface HeroSectionProps{
      title?: string,

@@ -1,49 +1,22 @@
 {
-     "games": {
-          "metaTitle": "Խաղեր",
-          "metaDesc": "Ինտելեկտուալ և հետաքրքիր խաղեր ArsenKids-ից",
-          "title": "Խաղեր ArsenKids-ից",
-          "desc": "Այստեղ դուք կխաղաք հետաքրքիր և ինտելեկտուալ խաղեր",
-          "startPlaying": "Սկսել Խաղալ",
-          "filters": {
-               "all": "Բոլորը",
-               "puzzle": "Տրամաբանական",
-               "math": "Մաթեմատիկական",
-               "entertainment": "Ժամանցային"
-          },
-          "allGames": "Բոլոր խաղերը"
+     "metaTitle": "Խաղեր",
+     "metaDesc": "Ինտելեկտուալ և հետաքրքիր խաղեր ArsenKids-ից",
+     "title": "Խաղեր ArsenKids-ից",
+     "desc": "Այստեղ դուք կխաղաք հետաքրքիր և ինտելեկտուալ խաղեր",
+     "startPlaying": "Սկսել Խաղալ",
+     "filters": {
+          "all": "Բոլորը",
+          "puzzle": "Տրամաբանական",
+          "math": "Մաթեմատիկական",
+          "entertainment": "Ժամանցային"
      },
-     "christmas-games": {
-          "title": "Ամանորյա խաղեր",
-          "desc": "Ընտրեք ցանկացած խաղ"
-     },
+     "allGames": "Բոլոր խաղերը",
      "bubbles": {
           "title": "Պղպջակներ",
-          "bubblesPopped": "Դուք պայթեցրել եք {popCount, number} պղպջակ"
+          "bubblesPopped": "Դուք պայթեցրել եք {{popCount}} պղպջակ"
      },
      "guess-word": {
           "title": "Գուշակիր բառը"
-     },
-     "build-snowman": {
-          "title": "Պատրաստիր ձնեմարդ",
-          "music": {
-               "title": "Երաժշտություն",
-               "desc": "Երաժշտությունը YouTube Audio Library-ից",
-               "indicator": "Երաժշտություն՝ {musicDetails}",
-               "turnOn": "Միացնել երաժշտությունը",
-               "turnOff": "Անջատել երաժշտությունը",
-               "switchMusic": "Փոխել երաժշտությունը"
-          },
-          "parts": {
-               "eye": "Աչքեր",
-               "nose": "Քիթ",
-               "mouth": "Բերան",
-               "hat": "Գլխարկ",
-               "hand": "Ձեռքեր",
-               "button": "Կոճակներ"
-          },
-          "snowmanSuccess": "Պատրաստած ձնեմարդը ներբեռնվեց։ Շնորհավոր Ամանոր և Սուրբ Ծնունդ։",
-          "snowmanError": "Ձնեմարդի ներբեռնումը չստացվեց: Խնդրում ենք փորձել ավելի ուշ:"
      },
      "guess-number": {
           "title": "Հիշիր թվանշանները"
@@ -64,14 +37,14 @@
           "draw": "Ոչ ոքի",
           "xWinner": "Իքսիկը հաղթեց",
           "oWinner": "Նոլիկը հաղթեց",
-          "upNext": "Հաջորդը՝ {player}",
-          "difficulty": "Բարդություն՝ {difficulty}",
+          "upNext": "Հաջորդը՝ {{player}}",
+          "difficulty": "Բարդություն՝ {{difficulty}}",
           "1Player": "1 Խաղացող",
           "2Players": "2 Խաղացող"
      },
      "memory": {
           "title": "Զույգեր",
-          "gameTitle": "{title} - Զույգեր",
+          "gameTitle": "{{title}} - Զույգեր",
           "pairs": {
                "birds": "Թռչուններ",
                "domesticAnimals": "Ընտանի Կենդանիներ",
@@ -85,15 +58,14 @@
                "solarSystem": "Արեգակնային համակարգ",
                "christmas": "Ամանոր"
           },
-          "topic": "Թեմա՝ {title}",
-          "score": "Միավոր՝ {score, number}",
-          "turns": "Պտույտներ՝ {turns, number}",
+          "topic": "Թեմա՝ {{title}}",
+          "score": "Միավոր՝ {{score}}",
+          "turns": "Պտույտներ՝ {{turns}}",
           "chooseTopic": "Ընտրեք թեմա"
      },
      "puzzle": {
           "title": "Փազլ «Պատկերներ»",
-          "gameTitle": "Փազլ «{title}»",
-          "christmasTitle": "Փազլ «Ամանոր»",
+          "gameTitle": "Փազլ «{{title}}»",
           "games": {
                "circle": "Շրջան",
                "diamond": "Շեղանկյուն",
@@ -107,17 +79,6 @@
                "star": "Աստղ",
                "trapezoid": "Սեղան",
                "triangle": "Եռանկյուն"
-          },
-          "christmas-games": {
-               "bell": "Զանգակներ",
-               "christmas-tree": "Տոնածառ",
-               "gift": "Նվեր",
-               "ornament": "Զարդարանք",
-               "reindeer": "Եղջերու",
-               "santa": "Ձմեռ պապիկ",
-               "sleigh": "Սահնակ",
-               "snowman": "Ձնեմարդ",
-               "stocking": "Գուլպա"
           },
           "showNum": "Ցույց տալ թվերը",
           "chooseImage": "Ընտրեք ցանկացած նկար",

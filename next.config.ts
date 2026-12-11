@@ -1,24 +1,16 @@
-import { locales, messages } from "@/i18n/config";
-import { Messages } from "@/i18n/types";
 import type { NextConfig } from "next";
-import createNextIntlPlugin from 'next-intl/plugin';
-
-const messagePaths = locales.flatMap(locale=>messages.map(msg=>
-  `./i18n/${locale}/${msg}.json`
-))
-
-const withNextIntl = createNextIntlPlugin({
-  experimental: {
-    createMessagesDeclaration: messagePaths
-  }
-});
 
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: [
-      new URL("https://arsenkids.github.io/cdn/images/**")
-    ]
-  }
+    unoptimized: true,
+  },
+  agentRules: false,
+  experimental: {
+    agentFeedback: false,
+    agentUpgrade: false
+  },
+  output: "export",
+  trailingSlash: true,
 };
 
-export default withNextIntl(nextConfig);
+export default nextConfig;

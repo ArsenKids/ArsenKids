@@ -1,10 +1,4 @@
 {
-     "index": {
-          "mainTitle": "Բարի Գալուստ ArsenKids!",
-          "mainDesc": "Ամենալավ կրթությունը տանում է դեպի ամենալավ ապագա։",
-          "mainDescChristmas": "Շնորհավոր Ամանոր և Սուրբ Ծնունդ",
-          "langSwitcherLabel": "Փոխել լեզուն"
-     },
      "about": {
           "title": "Մեր Մասին",
           "description": {
@@ -48,7 +42,7 @@
                "fruit-veggies": "Մրգեր և Բանջարեղեն",
                "others": "Ուրիշներ"
           },
-          "downloadTitle": "Ուսուցողական թերթ «{itemName}»"
+          "downloadTitle": "Ուսուցողական թերթ «{{itemName}}»"
      },
      "contact": {
           "title": "Կապ մեզ հետ",

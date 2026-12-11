@@ -4,16 +4,18 @@ import { getRandomMessage } from "@/lib/helpers";
 import { GameMessageType } from "@/lib/types/games";
 import { cn } from "@/lib/utils";
 import { Check, X } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 interface MessageBoxProps{
      type: GameMessageType
 }
 export const MessageBox = ({type}: MessageBoxProps) => {
-     const t = useTranslations("game-messages");
+     const {t} = useTranslation(undefined,{
+          keyPrefix: "game-messages"
+     });
      if(type==="") return null;
      const msgClassName = GAME_MESSAGE_STYLE[type]
-     const message = getRandomMessage(type,t)
+     const message = getRandomMessage(t(type,{returnObjects: true}))
      return (
           <div className={cn("p-5 fixed top-0 left-0 z-20 w-full h-full flex justify-center items-center flex-col font-heading",msgClassName)}>
                {type==="correct" ? <Check className="size-32"/> : <X className="size-32"/>}

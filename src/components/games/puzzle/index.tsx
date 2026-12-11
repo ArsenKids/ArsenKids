@@ -6,29 +6,37 @@ import { PuzzleTile } from "@/components/ui/game"
 import { absoluteCDN, absoluteURL, playSound, preloadAudio } from "@/lib/utils"
 import Link from "next/link"
 import { RotateCcw, Share2 } from "lucide-react"
-import { getBackgroundImage, getRandomMessage } from "@/lib/helpers"
+import { getBackgroundImage, getRandomMessage, isChristmas } from "@/lib/helpers"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { GRID_SIZE, BOARD_SIZE } from "@/lib/constants/games"
 import { AUDIO } from "@/lib/constants/maps"
 import { INITIAL_PUZZLE_STATE } from "@/lib/constants/states"
 import { isSolved, shuffle, canSwap, swap } from "@/lib/helpers/puzzle.game"
 import { IPuzzleState } from "@/lib/types/states"
-import { useState, useEffect } from "react"
-import { useTranslations } from "next-intl"
+import { useState, useEffect, useMemo } from "react"
 import { ChristmasPuzzleLinks, PuzzleLinks } from "@/lib/types/enums"
+import { useTranslation } from "react-i18next"
 
 interface PuzzleGameProps{
-     title: string,
      shape: PuzzleLinks | ChristmasPuzzleLinks,
      christmas?: boolean
 }
-export default function PuzzleGame({title, shape, christmas}: PuzzleGameProps){
+export default function PuzzleGame({shape, christmas}: PuzzleGameProps){
      const isMobile = useIsMobile("mobile");
      const [gameState, setGameState] = useState(INITIAL_PUZZLE_STATE);
-     const t = useTranslations("puzzle");
-     const buttonTxt = useTranslations("buttons");
-     const gameMsg = useTranslations("game-messages");
-     const validationMsg = useTranslations("validation");
+     const {t} = useTranslation("games",{
+          keyPrefix: "puzzle"
+     });
+     const {t: christmasTxt} = useTranslation("christmas-games",{
+          keyPrefix: "puzzle"
+     })
+     const {t: buttonTxt} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     });
+     const {t: gameMsg} = useTranslation(undefined,{
+          keyPrefix: "game-messages"
+     });
+     const {t: validationMsg} = useTranslation("validation");
      const updateState = (overrides: Partial<IPuzzleState>) =>
           setGameState(prev=>({...prev,...overrides}))
      const pieceSize = Math.round(gameState.boardSize/GRID_SIZE);
@@ -37,7 +45,7 @@ export default function PuzzleGame({title, shape, christmas}: PuzzleGameProps){
           const prev = Object.assign({},gameState)
           updateState({
                tiles: shuffle(prev.tiles),
-               randomWinText: getRandomMessage("correct",gameMsg,14)
+               randomWinText: getRandomMessage(gameMsg("correct",{returnObjects: true}),14)
           })
           playSound(AUDIO.shuffle,validationMsg("soundError"))
      }
@@ -84,8 +92,8 @@ export default function PuzzleGame({title, shape, christmas}: PuzzleGameProps){
      const {isStarted, showNum, randomWinText, boardSize, tiles} = gameState
      return wrapper(
           <>
-               <GameWrapper title={t(christmas ? "christmasTitle" : "title")}>
-                    <h2 className="text-lg md:text-xl font-semibold text-blue-800 text-center">{title}</h2>
+               <GameWrapper title={christmas ? christmasTxt("title") : t("title")}>
+                    <h2 className="text-lg md:text-xl font-semibold text-blue-800 text-center">{christmas ? christmasTxt(`games.${shape as ChristmasPuzzleLinks}`) : t(`games.${shape as PuzzleLinks}`)}</h2>
                     {isSolvedPuzzle && isStarted ? (
                          <h2 className="text-emerald-700 text-[27px] font-semibold">{randomWinText}</h2>
                     ) : (

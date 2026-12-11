@@ -1,12 +1,12 @@
 "use client"
 import { cn } from "@/lib/utils";
-import {Link} from "@/i18n/navigation";
+import Link from "next/link"
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "../ui/button";
 import { Menu, X } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import Logo from "../logo";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "../language-switcher";
 import { NavLinks } from "@/lib/types/enums";
 
@@ -36,7 +36,9 @@ export default function Header(){
                window.removeEventListener("scroll",handleScroll)
           }
      },[])
-     const t = useTranslations("nav-links")
+     const {t} = useTranslation(undefined,{
+          keyPrefix: "nav-links"
+     })
      return (
           <header className={cn("fixed top-0 left-0 flex justify-between items-center w-full px-6 lg:px-15 z-10 transition-all",isSticky && "bg-white shadow-sm gap-2", isSticky ? "py-4" : "py-4 lg:py-10")}>
                <Link href="/" title={t("home")}>

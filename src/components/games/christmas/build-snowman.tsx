@@ -8,14 +8,14 @@ import { getBackgroundImage } from "@/lib/helpers";
 import { SnowmanType, ISnowmanItem } from "@/lib/types/games";
 import { absoluteURL, cn } from "@/lib/utils";
 import { Download, MoreHorizontalIcon, Pause, Play, Share2 } from "lucide-react";
-import {Link} from "@/i18n/navigation";
+import Link from "next/link"
 import { useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
 import html2canvas from "html2canvas-pro"
 import download from "downloadjs";
 import { ScrollArea, ScrollBar } from "@/components/shadcn-ui/scroll-area";
 import { ButtonGroup } from "@/components/shadcn-ui/button-group";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 import { SnowmanItems } from "@/lib/types/enums";
 import { snowmanSidebarItems } from "@/lib/constants/games";
 
@@ -24,8 +24,12 @@ export default function GameBuildSnowman(){
      const [isChangingMusic, setIsChangingMusic] = useState(false);
      const [isPending, startTransition] = useTransition();
      const [snowMan, setSnowman] = useState<SnowmanType>({eye: 0,nose: 0,mouth: 0,hat: 0,hand: 0,button: 0});
-     const t = useTranslations("build-snowman");
-     const buttonText = useTranslations("buttons")
+     const {t} = useTranslation("christmas-games",{
+          keyPrefix: "build-snowman"
+     });
+     const {t: buttonText} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     })
      const updateSnowman = (overrides: Partial<SnowmanType>) =>
           setSnowman(prev=>({...prev,...overrides}))
      const {togglePlayPause,isMusicOn,setMusic: changeMusic} = useAudio(isStarted);

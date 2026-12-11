@@ -5,7 +5,7 @@ import Header from "./header";
 import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
 import { ChevronUp } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 interface PageLayoutProps{
      children: React.ReactNode
@@ -17,7 +17,9 @@ export default function PageLayout({children}: PageLayoutProps){
           window.addEventListener("scroll", onScroll)
           return () => window.removeEventListener("scroll", onScroll)
      }, [])
-     const t = useTranslations("footer")
+     const {t} = useTranslation("website",{
+          keyPrefix: "footer"
+     });
      return (
           <>
                <Header/>

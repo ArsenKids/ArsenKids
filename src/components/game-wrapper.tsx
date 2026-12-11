@@ -1,9 +1,9 @@
 "use client"
-import {Link} from "@/i18n/navigation";
+import Link from "next/link"
 import Logo from "./logo";
 import React from "react";
 import { cn } from "@/lib/utils";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 interface GameWrapperProps{
      children: React.ReactNode,
@@ -11,7 +11,9 @@ interface GameWrapperProps{
      className?: string
 }
 export default function GameWrapper({children,title,className}: GameWrapperProps){
-     const buttonText = useTranslations("buttons")
+     const {t: buttonText} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     })
      return (
           <div className={cn("flex justify-center items-center flex-col gap-2.5 p-3 rounded-md shadow-lg border bg-card text-card-foreground font-heading relative",className)}>
                <Link href="/games" title={buttonText("goBack")} aria-label="ArsenKids">

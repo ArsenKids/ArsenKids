@@ -1,13 +1,15 @@
 "use client"
 
-import {Link} from "@/i18n/navigation";
+import Link from "next/link"
 import { Button } from "../ui/button";
 import {SiYoutube, SiGithub} from "react-icons/si"
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 export default function Footer(){
      const year = new Date().getFullYear();
-     const t = useTranslations("footer");
+     const {t} = useTranslation("website",{
+          keyPrefix: "footer"
+     });
      return (
           <footer className="py-2 px-2 md:px-5 lg:px-10 border-t shadow-sm w-full font-heading flex justify-between items-center gap-2 flex-col md:flex-row">
                <div className="text-center">

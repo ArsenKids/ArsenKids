@@ -4,7 +4,7 @@
 <h1 align="center">ArsenKids</h1>
 <p align="center">A standalone educational project with exciting games that make learning fun for children of the new generation</p>
 <p align="center">
-     <a href="https://arsenkids.vercel.app/">View Demo</a>
+     <a href="https://arsenkids.github.io/">View Demo</a>
      &nbsp;&middot;&nbsp;
      <a href="https://github.com/ArsenKids/ArsenKids/issues/new?assignees=&labels=&template=bug_report.md&title=">Report bug</a>
      &nbsp;&middot;&nbsp;
@@ -94,7 +94,7 @@ Distributed under the MIT License. See [LICENSE.md][license-url] for more inform
 [code-of-conduct-url]: https://github.com/ArsenKids/ArsenKids/blob/main/CODE_OF_CONDUCT.md
 [contributing-url]: https://github.com/ArsenKids/ArsenKids/blob/main/CONTRIBUTING.md
 [changelog-url]: https://github.com/ArsenKids/ArsenKids/blob/main/CHANGELOG.md
-[website-url]: https://ArsenKids.vercel.app/
+[website-url]: https://arsenkids.github.io/
 [version-shield]: https://img.shields.io/github/package-json/v/ArsenKids/ArsenKids?style=for-the-badge
 [vercel-stats-shield]: https://vercelbadge.vercel.app/api/ArsenKids/ArsenKids?style=for-the-badge
 
@@ -114,4 +114,4 @@ Distributed under the MIT License. See [LICENSE.md][license-url] for more inform
 
 <!-- External Links -->
 [github-url]: https://github.com/Arsen-2005
-[personal-site-url]: https://arsen-2005.vercel.app
+[personal-site-url]: https://arsen-2005.github.io

@@ -1,13 +1,15 @@
 "use client"
-import {Link} from "@/i18n/navigation";
+import Link from "next/link"
 import { useState } from "react";
 import { Button } from "../ui/button";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 export default function NotFoundContent(){
      const [pos,setPos] = useState({x:0,y:0});
      const changePos = (newX: number, newY: number) => setPos({x:-(newX/5),y:-(newY/5)});
-     const t = useTranslations("notFound")
+     const {t} = useTranslation("website",{
+          keyPrefix: "notFound"
+     })
      return (
           <section className="relative h-screen overflow-hidden flex justify-center items-center bg-linear-to-tl from-rainbow-green to-rainbow-blue">
                <div className="absolute top-[10%] left-[5%] md:left-[10%] right-[5%] md:right-[10%] bottom-[10%] rounded-xl flex justify-center items-center shadow-lg" style={{

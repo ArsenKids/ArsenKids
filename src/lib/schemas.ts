@@ -1,4 +1,4 @@
-import { TFunction } from "@/i18n/types";
+import { TFunction } from "i18next";
 import * as z from "zod"
 
 export const getContactSchema = (t: TFunction<"validation">) => z.object({

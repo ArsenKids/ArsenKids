@@ -11,19 +11,23 @@ import { playSound, preloadAudio } from "@/lib/utils";
 import { useCallback, useEffect, useState } from "react";
 import { absoluteURL, cn } from "@/lib/utils";
 import { RotateCcw, Share2 } from "lucide-react";
-import {Link} from "@/i18n/navigation";
-import { useLocale, useTranslations } from "next-intl";
+import Link from "next/link"
+import { useLocale } from "@/i18n/locale";
+import { useTranslation } from "react-i18next";
 
 interface MemoryGameProps{
      type: MemoryCardParams;
-     title: string;
 }
-export default function MemoryGame({type, title}: MemoryGameProps){
+export default function MemoryGame({type}: MemoryGameProps){
      const [gameState, setGameState] = useState(INITIAL_PAIRS_STATE);
-     const t = useTranslations("memory");
-     const buttonTxt = useTranslations("buttons");
-     const validationMsg = useTranslations("validation");
-     const locale = useLocale();
+     const {t} = useTranslation("games",{
+          keyPrefix: "memory"
+     });
+     const {t: buttonTxt} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     });
+     const {t: validationMsg} = useTranslation("validation");
+     const {locale} = useLocale();
      const updateState = (overrides: Partial<IMemoryGameState>) =>
           setGameState(prev=>({...prev,...overrides}))
      const [cards,setCards] = useState<IMemoryCard[]>([]);
@@ -87,7 +91,7 @@ export default function MemoryGame({type, title}: MemoryGameProps){
      return (
           <div className={cn("grid place-items-center relative p-4 md:p-5 gap-2 min-h-screen bg-linear-to-tr from-rainbow-green",isStarted ? "grid-cols-1 md:grid-cols-[1fr_2fr]" : "grid-cols-1",type==="christmas" ? "to-destructive/70" : "to-rainbow-blue")}>
                <GameWrapper title={t("title")} className="w-full max-w-lg">
-                    <h2 className="text-lg font-semibold text-blue-800 text-center">{t("topic",{title})}</h2>
+                    <h2 className="text-lg font-semibold text-blue-800 text-center">{t("topic",{title: t(`pairs.${type}`)})}</h2>
                     {!isStarted ? (
                          <div className="flex items-center gap-2">
                               <Button onClick={shuffle}>

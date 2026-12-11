@@ -18,14 +18,15 @@ import GameWrapper from "../game-wrapper";
 import { Input } from "../ui/input";
 import { Menu, RotateCcw, Share2 } from "lucide-react";
 import { generateRandomNumber, getDifficultyLength } from "@/lib/helpers/guesser.game";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 export default function GuessNumber(){
      const [gameState, setGameState] = useState<IGuessNumberState>(INITIAL_GUESS_NUMBER_STATE)
-     const validationMsg = useTranslations("validation");
-     const t = useTranslations("guess-number");
-     const buttonText = useTranslations("buttons");
-     const diffTxt = useTranslations("difficulties")
+     const {t: validationMsg} = useTranslation("validation");
+     const {t} = useTranslation("games",{
+          keyPrefix: "guess-number"
+     });
+     const {t: mainTxt} = useTranslation();
      const updateState = (overrides: Partial<IGuessNumberState>) => 
           setGameState(prev=>({...prev,...overrides}));
      const form = useForm<NumberGuesserType>({
@@ -95,8 +96,8 @@ export default function GuessNumber(){
      return (
           <div className="min-h-screen flex justify-center items-center bg-linear-to-tr from-rainbow-red via-rainbow-orange to-rainbow-yellow text-center p-4 md:p-5">
                <GameWrapper title={t("title")}>
-                    {!isStarted ? <Button onClick={()=>updateState({isStarted:true})}>{buttonText("start")}</Button> : difficulty==="" ? <>
-                         <p>{diffTxt("title")}</p>
+                    {!isStarted ? <Button onClick={()=>updateState({isStarted:true})}>{mainTxt("buttons.start")}</Button> : difficulty==="" ? <>
+                         <p>{mainTxt("difficulties.title")}</p>
                          <div className="flex justify-center items-center flex-col w-full gap-2">{DIFFICULTIES.map((btn,i)=>btn.name!=="" && (
                               <Button
                                    key={i}
@@ -104,7 +105,7 @@ export default function GuessNumber(){
                                    onClick={()=>startGame(btn.name)}
                                    className="w-full"
                               >
-                                   {diffTxt(btn.name)}
+                                   {mainTxt(`difficulties.${btn.name}`)}
                               </Button>
                          ))}</div>
                     </>:<>
@@ -143,11 +144,11 @@ export default function GuessNumber(){
                                              )}
                                         />
                                         <div className="flex items-center justify-center flex-col gap-2 w-full">
-                                             <Button className="w-full" variant="tertiary" type="submit">{buttonText("check")}</Button>
+                                             <Button className="w-full" variant="tertiary" type="submit">{mainTxt("buttons.check")}</Button>
                                              <div className="flex justify-center items-center gap-2 flex-wrap w-full">
-                                                  <Button className="flex-1" variant="outline" title={buttonText("restart")} type="button" onClick={()=>startGame(gameState.difficulty)}><RotateCcw className="size-6"/></Button>
-                                                  <Button className="flex-1" variant="outline" title={buttonText("backToMenu")} type="button" onClick={goBackToMenu}><Menu className="size-6"/></Button>
-                                                  <Button className="flex-1" variant="outline" title={buttonText("share")} type="button" shareUrl={absoluteURL("/games/guess-number")}><Share2/></Button>
+                                                  <Button className="flex-1" variant="outline" title={mainTxt("buttons.restart")} type="button" onClick={()=>startGame(gameState.difficulty)}><RotateCcw className="size-6"/></Button>
+                                                  <Button className="flex-1" variant="outline" title={mainTxt("buttons.backToMenu")} type="button" onClick={goBackToMenu}><Menu className="size-6"/></Button>
+                                                  <Button className="flex-1" variant="outline" title={mainTxt("buttons.share")} type="button" shareUrl={absoluteURL("/games/guess-number")}><Share2/></Button>
                                              </div>
                                         </div>
                                    </form>

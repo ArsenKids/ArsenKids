@@ -10,7 +10,8 @@ import { Input } from "../ui/input";
 import { CHRISTMAS_GAME } from "@/lib/constants/card-data";
 import { isChristmas } from "@/lib/helpers";
 import { GameCard } from "../ui/card";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
+import { useLocale } from "@/i18n/locale";
 
 type GameFilters = Exclude<SearchFilterType<GameType>,"christmas-game">
 
@@ -20,10 +21,10 @@ interface GamesSectionProps{
      games: ICard<"game">[]
 }
 export default function GamesSection({games}: GamesSectionProps){
-     const locale = useLocale();
+     const {locale} = useLocale();
      const [currSelection, setCurrSelection] = useState<GameFilters>("all")
      const [search, setSearch] = useState("");
-     const t = useTranslations("games")
+     const {t} = useTranslation("games")
      const allGames = useMemo(()=>{
           const gamesList = isChristmas() ? [CHRISTMAS_GAME,...games] : games;
           return gamesList
@@ -31,7 +32,9 @@ export default function GamesSection({games}: GamesSectionProps){
                .filter(val=>currSelection==="all" || val.type===currSelection)
                .filter(game=>game.title[locale].toLowerCase().includes(search.toLowerCase()))
      },[currSelection, locale, search]);
-     const searchTxt = useTranslations("search")
+     const {t: searchTxt} = useTranslation(undefined,{
+          keyPrefix: "search"
+     })
      const renderNoGamesMessage = () => {
           const isSearchingChristmasGame = !isChristmas() && CHRISTMAS_GAME.title[locale].toLowerCase().includes(search.toLowerCase())
           return <p className="text-xl text-muted-foreground font-heading">{searchTxt(isSearchingChristmasGame ? "christmasGames" : "noResults")}</p> 

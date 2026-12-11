@@ -3,13 +3,13 @@ import PageLayout from "@/components/layout";
 import GamesSection from "@/components/sections/games";
 import HeroSection from "@/components/sections/hero";
 import { ICard } from "@/lib/types";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 interface GamesHubProps{
      games: ICard<"game">[]
 }
 export default function GamesHub({games}: GamesHubProps){
-     const t = useTranslations("games")
+     const {t} = useTranslation("games")
      return (
           <PageLayout>
                <HeroSection

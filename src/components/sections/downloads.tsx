@@ -7,7 +7,8 @@ import { cn } from "@/lib/utils"
 import { Input } from "../ui/input"
 import { X } from "lucide-react"
 import { DownloadCard } from "../ui/card"
-import { useLocale, useTranslations } from "next-intl"
+import { useLocale } from "@/i18n/locale"
+import { useTranslation } from "react-i18next"
 
 type DownloadFilters = SearchFilterType<DownloadItemType>
 
@@ -19,9 +20,13 @@ interface DownloadsSectionProps{
 export default function DownloadsSection({data}: DownloadsSectionProps){
      const [currSelection, setCurrSelection] = useState<DownloadFilters>("all")
      const [search, setSearch] = useState("");
-     const t = useTranslations("downloads");
-     const searchTxt = useTranslations("search")
-     const locale = useLocale()
+     const {t} = useTranslation("website",{
+          keyPrefix: "downloads"
+     });
+     const {t: searchTxt} = useTranslation(undefined,{
+          keyPrefix: "search"
+     })
+     const {locale} = useLocale()
      const getTitle = useCallback((data: ICard<"download">)=>t(`downloadTitle`,{
           itemName: data.title[locale]
      }),[t])

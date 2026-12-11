@@ -1,10 +1,4 @@
 {
-     "index": {
-          "mainTitle": "Добро пожаловать в ArsenKids!",
-          "mainDesc": "Лучшее образование ведет к лучшему будущему",
-          "mainDescChristmas": "С Новым годом и Рождеством!",
-          "langSwitcherLabel": "Сменить язык"
-     },
      "about": {
           "title": "О нас",
           "description": {
@@ -48,7 +42,7 @@
                "fruit-veggies": "Фрукты и овощи",
                "others": "Другие"
           },
-          "downloadTitle": "Учебный лист «{itemName}»"
+          "downloadTitle": "Учебный лист «{{itemName}}»"
      },
      "contact": {
           "title": "Cвязаться с нами",

@@ -14,14 +14,18 @@ import { INITIAL_MATH_STATE } from "@/lib/constants/states";
 import { InteractiveMathType } from "@/lib/types/schemas";
 import { AUDIO } from "@/lib/constants/maps";
 import { RotateCcw, Share2 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 export default function InteractiveMathGame(){
      const [gameState, setGameState] = useState<IInteractiveMathState>(INITIAL_MATH_STATE);
      const inputRef = useRef<HTMLInputElement>(null);
-     const validationMsg = useTranslations("validation");
-     const t = useTranslations("interactive-math");
-     const buttonText = useTranslations("buttons");
+     const {t: validationMsg} = useTranslation("validation");
+     const {t} = useTranslation("games",{
+          keyPrefix: "interactive-math"
+     });
+     const {t: buttonText} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     });
      const updateState = (overrides: Partial<IInteractiveMathState>) =>
           setGameState(prev=>({...prev,...overrides}))
      const [msgType, setMsgType] = useState<GameMessageType>("");

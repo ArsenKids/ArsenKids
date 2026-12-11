@@ -1,0 +1,40 @@
+{
+     "title": "Christmas Games",
+     "desc": "Choose any game",
+     "build-snowman": {
+          "title": "Build the Snowman",
+          "music": {
+               "title": "Music",
+               "desc": "Music from YouTube Audio Library",
+               "indicator": "Music: {{musicDetails}}",
+               "turnOn": "Play music",
+               "turnOff": "Pause music",
+               "switchMusic": "Switch the music"
+          },
+          "parts": {
+               "eye": "Eyes",
+               "nose": "Nose",
+               "mouth": "Mouth",
+               "hat": "Hat",
+               "hand": "Hands",
+               "button": "Buttons"
+          },
+          "snowmanSuccess": "The completed snowman has been downloaded. Merry Christmas and a Happy New Year.",
+          "snowmanError": "The snowman download failed. Please try again later."
+     },
+     "puzzle": {
+          "title": "Puzzle \"Christmas\"",
+          "gameTitle": "Puzzle \"{{title}}\"",
+          "games": {
+               "bell": "Bells",
+               "christmas-tree": "Christmas Tree",
+               "gift": "Presents",
+               "ornament": "Ornament",
+               "reindeer": "Reindeer",
+               "santa": "Santa Claus",
+               "sleigh": "Sleigh",
+               "snowman": "Snowman",
+               "stocking": "Stockings"
+          }
+     }
+}

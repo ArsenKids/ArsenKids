@@ -1,23 +1,12 @@
-import { NamespaceKeys, NestedKeyOf, useTranslations } from "next-intl";
-import hyCommon from "../../i18n/hy/common.json";
-import hyGames from "../../i18n/hy/games.json"
-import hyWebsite from "../../i18n/hy/website.json"
-import { messages } from "./config";
+import { KeyPrefix, Namespace, TFunction } from "i18next";
 
-export type MessageSchema = (
-     typeof hyCommon &
-     typeof hyGames &
-     typeof hyWebsite
-)
-export type Messages = typeof messages[number]
+export type LangCodeType = "en" | "hy" | "ru";
+type CountryCodeType = "us" | "am" | "ru";
 
-export type LangCodeType = 'en' | 'hy' | 'ru';
-export type CountryCodeType = 'us' | 'am' | 'ru';
-export interface ILanguage{
-     code: LangCodeType,
-     countryCode: CountryCodeType,
-     label: string
+export interface ILanguage {
+  code: LangCodeType;
+  countryCode: CountryCodeType;
+  label: string;
 }
 
-type TranslationNS = NamespaceKeys<MessageSchema,NestedKeyOf<MessageSchema>>
-export type TFunction<T extends TranslationNS> = ReturnType<typeof useTranslations<T>>
+export type TypedTFunction<Ns extends Namespace = "common", KPrefix extends KeyPrefix<Ns> = undefined> = TFunction<Ns, KPrefix>;

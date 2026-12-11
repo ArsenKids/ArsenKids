@@ -19,19 +19,26 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from "../shadcn-u
 import { toast } from "sonner";
 import { Badge } from "../ui/badge";
 import { makeScrambled } from "@/lib/helpers/guesser.game";
-import { useLocale, useTranslations } from "next-intl";
 import { LangCodeType } from "@/i18n/types";
+import { useLocale } from "@/i18n/locale";
+import { useTranslation } from "react-i18next";
 
 interface GuessWordGameProps{
      words: Record<"easy" | "medium" | "hard", Record<LangCodeType,string[]>>
 }
 export default function GuessWordGame({words}: GuessWordGameProps){
      const [gameState,setGameState] = useState<IGuessWordState>(INITIAL_GUESS_WORD_STATE);
-     const validationMsg = useTranslations("validation");
-     const t = useTranslations("guess-word");
-     const locale = useLocale()
-     const buttonText = useTranslations("buttons");
-     const diffTxt = useTranslations("difficulties")
+     const {t: validationMsg} = useTranslation("validation");
+     const {t} = useTranslation("games",{
+          keyPrefix: "guess-word"
+     });
+     const {locale} = useLocale()
+     const {t: buttonText} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     });
+     const {t: diffTxt} = useTranslation(undefined,{
+          keyPrefix: "difficulties"
+     })
      const updateState = (overrides: Partial<IGuessWordState>) => 
           setGameState(prev=>({...prev,...overrides}));
      const form = useForm<WordGuesserType>({

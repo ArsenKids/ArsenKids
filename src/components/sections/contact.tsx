@@ -18,14 +18,16 @@ import { ContactType } from "@/lib/types/schemas";
 import { getContactSchema } from "@/lib/schemas";
 import { toast } from "sonner";
 import { useTransition } from "react";
-import { sendMessage } from "@/actions/contact";
+import { sendMessage } from "@/lib/contact";
 import { Spinner } from "../shadcn-ui/spinner";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 export default function ContactSection(){
      const [isPending, startTransition] = useTransition();
-     const t = useTranslations("contact");
-     const validationMsg = useTranslations("validation")
+     const {t} = useTranslation("website",{
+          keyPrefix: "contact"
+     });
+     const {t: validationMsg} = useTranslation("validation")
      const form = useForm<ContactType>({
           resolver: zodResolver(getContactSchema(validationMsg)),
           defaultValues: {
@@ -48,7 +50,9 @@ export default function ContactSection(){
           })
      }
      const bgStyle = getBackgroundImage("contact");
-     const buttonText = useTranslations("buttons")
+     const {t: buttonText} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     })
      return (
           <SiteSection id="contact" style={bgStyle}>
                <div className="relative w-full flex items-center justify-center flex-col">

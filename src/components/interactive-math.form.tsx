@@ -8,7 +8,7 @@ import { getInteractiveMathSchema } from "@/lib/schemas";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "./shadcn-ui/form";
 import { toast } from "sonner";
 import { Button } from "./ui/button";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 interface FormProps {renderInput: (type: "number" | "text") => React.JSX.Element, num1?: number, num2?: number, randomOperator?: AmazingMathOperator, solution?: number}
 const elements: [React.FC<FormProps>, React.FC<FormProps>, React.FC<FormProps>] = [
@@ -59,7 +59,7 @@ interface InteractiveMathFormProps{
      inputRef?: React.Ref<HTMLInputElement>
 }
 export default function InteractiveMathForm({index, num1, num2, operator, solution, onSubmit, inputRef}: InteractiveMathFormProps){
-     const validationMsg = useTranslations("validation")
+     const {t: validationMsg} = useTranslation("validation")
      const form = useForm<InteractiveMathType>({
           resolver: zodResolver(getInteractiveMathSchema(validationMsg)),
           defaultValues: {
@@ -78,7 +78,9 @@ export default function InteractiveMathForm({index, num1, num2, operator, soluti
           onSubmit(fields);
           form.reset();
      }
-     const buttonsText = useTranslations("buttons")
+     const {t: buttonsText} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     })
      if(operator==="") return null;
      const FormElement = elements[index] ?? defaultElem;
      return (

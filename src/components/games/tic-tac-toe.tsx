@@ -7,13 +7,13 @@ import { getRandomMove, getMediumMove, getBestMove, checkWinner, isDraw, playTic
 import { TicTacToeState, TicTacToeMode, TicTacToePlayer} from "@/lib/types/games";
 import { ITicTacToeState } from "@/lib/types/states";
 import { absoluteURL, cn, playSound, preloadAudio } from "@/lib/utils";
-import {Link} from "@/i18n/navigation";
+import Link from "next/link"
 import { useState, useEffect, useCallback } from "react";
 import { Button } from "../ui/button";
 import { SquareXO } from "../ui/game";
 import { Menu, RotateCcw, Share2 } from "lucide-react";
 import GameWrapper from "../game-wrapper";
-import { useTranslations } from "next-intl";
+import { Trans, useTranslation } from "react-i18next";
 import { TicTacToeDifficulties } from "@/lib/types/enums";
 
 export default function GameXO(){
@@ -21,10 +21,16 @@ export default function GameXO(){
      const [player,setPlayer] = useState<TicTacToePlayer>("X");
      const [isStarted, setIsStarted] = useState(false);
      const [gameState, setGameState] = useState(INITIAL_TIC_TAC_TOE_STATE);
-     const validationMsg = useTranslations("validation");
-     const t = useTranslations("tic-tac-toe");
-     const buttonText = useTranslations("buttons");
-     const diffTxt = useTranslations("difficulties");
+     const {t: validationMsg} = useTranslation("validation");
+     const {t} = useTranslation("games",{
+          keyPrefix: "tic-tac-toe"
+     });
+     const {t: buttonText} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     });
+     const {t: diffTxt} = useTranslation(undefined,{
+          keyPrefix: "difficulties"
+     });
      const handleSquareClick = (index: number) =>{
           if(board[index]!=="" || gameState.state!==TicTacToeState.Ongoing) return;
           setBoard(prev=>prev.map((value,i)=>(i===index ? player : value)));
@@ -124,10 +130,14 @@ export default function GameXO(){
           <div className="w-full h-screen flex justify-center items-center relative flex-col bg-rainbow-blue z-20 p-4 md:p-5">
                <GameWrapper className="mb-3">
                     <h1 className="text-[36.5px] relative drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)] font-bold">
-                         {t.rich("gameTitle",{
-                              blue: (chunks) => <span className="text-[#0da2b3]">{chunks}</span>,
-                              red: (chunks) => <span className="text-[#FF5645]">{chunks}</span>,
-                         })}
+                         <Trans
+                              ns="games"
+                              i18nKey="tic-tac-toe.gameTitle"
+                              components={{
+                                   blue: <span className="text-[#0da2b3]"/>,
+                                   red: <span className="text-[#FF5645]"/>,
+                              }}
+                         />
                     </h1>
                     {isStarted && (
                          <div className="flex justify-between items-center gap-4 text-center w-full">

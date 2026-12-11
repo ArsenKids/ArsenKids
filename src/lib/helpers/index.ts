@@ -3,10 +3,9 @@ import { snowmanItems } from "../constants/games";
 import { BgImageVariant  } from "../types";
 import { SnowmanItems } from "../types/enums";
 import { GameMessageType } from "../types/games";
-import { LangCodeType, TFunction } from "@/i18n/types";
+import { TFunction } from "i18next";
 import { Metadata } from "next";
-import { absoluteLink } from "@/lib/utils";
-import { languages } from "@/i18n/config";
+import { absoluteURL } from "../utils";
 
 export function isChristmas(){
      const today = new Date();
@@ -32,13 +31,12 @@ export function getBackgroundImage(variant: BgImageVariant): React.CSSProperties
      }
 }
 export const getSnowmanItems = (type: SnowmanItems) => snowmanItems.filter(val=>val.type===type);
-export function getRandomMessage(type: GameMessageType, t: TFunction<"game-messages">, limit?: number): string{
-     const messages: string[] = type!=="" ? t(type).split("; ").slice(0,limit) : [];
+export function getRandomMessage(arr: string[], limit?: number): string{
+     const messages = arr.slice(0,limit)
      return messages[Math.floor(Math.random()*messages.length)];
 }
-export function createMetaAlternates(locale: LangCodeType, url: string = ""): Metadata["alternates"] {
+export function createMetaAlternates(url: string = ""): Metadata["alternates"] {
      return {
-          languages: Object.fromEntries(languages.filter(l=>l.code!=="hy").map(l => [l.code, `/${l.code}${url}`])),
-          canonical: absoluteLink(locale,url)
+          canonical: absoluteURL(url)
      }
 }

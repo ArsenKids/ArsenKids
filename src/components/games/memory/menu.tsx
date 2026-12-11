@@ -3,12 +3,16 @@
 import Logo from "@/components/logo"
 import { Button } from "@/components/ui/button"
 import { PAIRS_LINKS } from "@/lib/constants"
-import { useTranslations } from "next-intl"
 import Link from "next/link"
+import { useTranslation } from "react-i18next"
 
 export default function MemoryGameMenu(){
-     const t = useTranslations("memory");
-     const buttonText = useTranslations("buttons")
+     const {t} = useTranslation("games",{
+          keyPrefix: "memory"
+     });
+     const {t: buttonText} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     })
      return (
           <div className="min-h-screen p-4 md:p-5 flex justify-center items-center flex-col gap-2.5 bg-linear-[135deg,var(--rainbow-red),var(--rainbow-orange),var(--rainbow-yellow),var(--rainbow-green),var(--rainbow-blue),var(--rainbow-purple)]" id="memory-game">
                <Link href="/games" title={buttonText("goBack")} aria-label="ArsenKids" className="logo">

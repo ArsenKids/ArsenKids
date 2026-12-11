@@ -1,5 +1,5 @@
 import { GameDifficulty } from "../types/games";
-import { TFunction } from "@/i18n/types";
+import { TFunction } from "i18next";
 
 export const makeScrambled = (word: string) => word.split("").sort(()=>0.5-Math.random()).join("")
 

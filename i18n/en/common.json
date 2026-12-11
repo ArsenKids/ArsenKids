@@ -20,7 +20,7 @@
           "backToMenu": "Back to menu",
           "share": "Share",
           "hint": "Hint",
-          "shareGame": "Share the game \"{title}\""
+          "shareGame": "Share the game \"{{title}}\""
      },
      "nav-links": {
           "home": "Home",
@@ -29,40 +29,6 @@
           "downloads": "Downloads",
           "contact": "Contact us",
           "games": "Games"
-     },
-     "validation": {
-          "invalidField": "Field isn't validated.",
-          "invalidFields": "All fields are invalid",
-          "name": {
-               "isShort": "Full Name is too short",
-               "isLong": "Full Name is too long"
-          },
-          "email": {
-               "isInvalid": "Please enter a valid email",
-               "isLong": "Email address is too long"
-          },
-          "subject": {
-               "required": "Enter the subject name",
-               "isLong": "Subject name is too long"
-          },
-          "message": {
-               "atLeast5Chars": "Message must be at least 5 characters long",
-               "isLong": "Message is too long",
-               "success": "The message was sent successfully!",
-               "sendError": "Failed to send message"
-          },
-          "answer": {
-               "isShort": "The answer is too short",
-               "isLong": "The answer is too long",
-               "onlyNumbers": "Must contain only numbers",
-               "isInt": "The answer must be a whole number",
-               "required": "Please fill in the answer",
-               "requiredNum": "Please write any number as the answer",
-               "requiredOperator": "Please write any operator as the answer",
-               "correctOperator": "Please insert the correct operator"
-          },
-          "miscError": "Oops, something went wrong",
-          "soundError": "Failed to play sound"
      },
      "search": {
           "placeholder": "Search...",
@@ -83,7 +49,11 @@
           "mixed": "Mixed"
      },
      "game-messages": {
-          "correct": "Good Job!; Great Job!; Nice Job!; Bravo!; Amazing!; Excellent!; Perfect!; Awesome!; Impressive!; Very Good!; Fantastic!; Wonderful!; Correct!; You're a genius!; Yes!; Uh-huh!; Exactly!; Of Course!",
-          "wrong": "Wrong!; No!; Nope!; No no no!; Nuh-uh; Try again!; Think again!; Of course not!; Absolutely not!; Incorrect!; You should think!; That's a part of learning!"
-     }
+          "correct": ["Good Job!", "Great Job!", "Nice Job!", "Bravo!", "Amazing!", "Excellent!", "Perfect!", "Awesome!", "Impressive!", "Very Good!", "Fantastic!", "Wonderful!", "Correct!", "You're a genius!", "Yes!", "Uh-huh!", "Exactly!", "Of Course!"],
+          "wrong": ["Wrong!", "No!", "Nope!", "No no no!", "Nuh-uh", "Try again!", "Think again!", "Of course not!", "Absolutely not!", "Incorrect!", "You should think!", "That's a part of learning!"]
+     },
+     "mainTitle": "Welcome to ArsenKids!",
+     "mainDesc": "The best education leads to the best future!",
+     "mainDescChristmas": "Merry Christmas and Happy New Year",
+     "langSwitcherLabel": "Change Language"
 }

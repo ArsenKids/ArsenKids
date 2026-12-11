@@ -1,13 +1,13 @@
 "use client"
 import { BUBBLE_CREATION_INTERVAL } from "@/lib/constants/games";
 import { AUDIO } from "@/lib/constants/maps";
-import {Link} from "@/i18n/navigation";
+import Link from "next/link"
 import { useState, useRef, useCallback, useEffect } from "react";
 import GameWrapper from "../game-wrapper";
 import { absoluteURL, cn, playSound, preloadAudio } from "@/lib/utils";
 import { Button } from "../ui/button";
 import { Share2 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 export default function BubblesGame(){
      const [isStarted, setIsStarted] = useState(false);
@@ -61,8 +61,12 @@ export default function BubblesGame(){
      useEffect(()=>{
           preloadAudio(AUDIO,"bubblePop")
      },[])
-     const t = useTranslations("bubbles");
-     const buttonText = useTranslations("buttons")
+     const {t} = useTranslation("games",{
+          keyPrefix: "bubbles"
+     });
+     const {t: buttonText} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     })
      return (
           <div className="flex justify-center items-center flex-col min-h-screen bg-linear-to-tr from-blue-600 to-rainbow-blue overflow-hidden relative p-4 md:p-5" ref={bubblesRef}>
                {!isStarted ? <GameWrapper title={t("title")}>

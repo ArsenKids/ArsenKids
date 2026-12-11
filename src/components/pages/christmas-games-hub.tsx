@@ -1,7 +1,8 @@
+"use client"
 import GameWrapper from "@/components/game-wrapper";
 import { GameCard } from "@/components/ui/card";
 import { getBackgroundImage } from "@/lib/helpers";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "../language-switcher";
 import { ICard } from "@/lib/types";
 
@@ -10,7 +11,7 @@ interface ChristmasGamesHubProps{
 }
 export default function ChristmasGamesHub({games}: ChristmasGamesHubProps){
      const bgStyle = getBackgroundImage("christmas");
-     const t = useTranslations("christmas-games")
+     const {t} = useTranslation("christmas-games")
      return (
           <div className="min-h-screen p-4 relative flex justify-center items-center flex-col w-full" style={bgStyle}>
                <div className="absolute inset-0 bg-linear-to-b from-transparent to-white to-70% opacity-70 -z-00"/>

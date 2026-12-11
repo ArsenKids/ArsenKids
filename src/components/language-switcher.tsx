@@ -7,11 +7,12 @@ import {
      SelectValue
 } from "@/components/shadcn-ui/select";
 import { CircleFlag } from 'react-circle-flags'
-import { usePathname, useRouter } from "@/i18n/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { useTransition } from "react";
-import { useLocale, useTranslations } from "next-intl";
 import { languages } from "@/i18n/config";
 import { LangCodeType } from "@/i18n/types";
+import { useTranslation } from "react-i18next";
+import { useLocale } from "@/i18n/locale";
 
 interface LangSwitcherSelectProps{
      children: React.ReactNode,
@@ -19,15 +20,10 @@ interface LangSwitcherSelectProps{
      label: string
 }
 function LangSwitcherSelect({children,defaultValue,label}: LangSwitcherSelectProps){
-     const router = useRouter();
-     const [isPending, startTransition] = useTransition();
-     const pathname = usePathname();
-     const onValueChange = (value: LangCodeType) => startTransition(()=>router.replace(
-          {pathname},
-          {locale: value}
-     ))
+     const {i18n} = useTranslation()
+     const onValueChange = (value: LangCodeType) => i18n.changeLanguage(value)
      return (
-          <Select defaultValue={defaultValue} disabled={isPending} onValueChange={onValueChange}>
+          <Select defaultValue={defaultValue} onValueChange={onValueChange}>
                <SelectTrigger className="font-sans! bg-background/20">
                     <SelectValue placeholder={label} />
                </SelectTrigger>
@@ -39,8 +35,8 @@ function LangSwitcherSelect({children,defaultValue,label}: LangSwitcherSelectPro
 }
 
 export default function LanguageSwitcher(){
-     const t = useTranslations("index");
-     const locale = useLocale();
+     const {t} = useTranslation();
+     const {locale} = useLocale();
      return (
           <LangSwitcherSelect defaultValue={locale} label={t("langSwitcherLabel")}>
                {languages.map(lang=>(

@@ -1,22 +1,27 @@
 "use client"
 import Image from "next/image";
-import {Link} from "@/i18n/navigation";
+import Link from "next/link"
 import { Button } from "@/components/ui/button";
 import { CardType, ICard } from "@/lib/types";
 import { Download, Share2 } from "lucide-react";
 import { IMAGE_SIZES } from "@/lib/constants/maps";
 import { absoluteCDN, absoluteURL } from "@/lib/utils";
-import { useLocale, useTranslations } from "next-intl";
 import { useCallback } from "react";
 import { Services } from "@/lib/types/enums";
+import { useLocale } from "@/i18n/locale";
+import { useTranslation } from "react-i18next";
 
 interface CardProps<T extends CardType>{
      data: ICard<T>
 }
 export function DownloadCard({data}: CardProps<"download">){
-     const buttonTxt = useTranslations("buttons")
-     const locale = useLocale()
-     const t = useTranslations("downloads")
+     const {t: buttonTxt} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     })
+     const {locale} = useLocale()
+     const {t} = useTranslation("website",{
+          keyPrefix: "downloads"
+     })
      return (
           <div className="min-w-66 w-full max-w-80 border rounded-md shadow-lg bg-card text-card-foreground p-2 flex flex-col justify-between">
                <div className="relative min-h-[440px]">
@@ -44,8 +49,10 @@ export function DownloadCard({data}: CardProps<"download">){
      );
 }
 export function GameCard({data}: CardProps<"game">){
-     const buttonTxt = useTranslations("buttons")
-     const locale = useLocale()
+     const {t: buttonTxt} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     })
+     const {locale} = useLocale()
      return (
           <div className="min-w-66 w-full max-w-80 border rounded-md shadow-lg bg-card text-card-foreground p-2 flex flex-col justify-between">
                <div className="relative w-full">
@@ -74,13 +81,17 @@ export function GameCard({data}: CardProps<"game">){
      );
 }
 export function ServiceCard({data}: CardProps<"service">){
-     const buttonText = useTranslations("buttons")
-     const t = useTranslations("services");
+    const {t: buttonTxt} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     })
+     const {t} = useTranslation("website",{
+          keyPrefix: "services"
+     });
      const cardButtonText = useCallback((serviceType: Services)=>
-               serviceType==="about" ? buttonText("learnMore") :
-               serviceType==="downloads" ? t("downloads.title"):
-               serviceType==="games" ? buttonText("playGameAlt") : buttonText("watch")
-          ,[buttonText,t])
+          serviceType==="about" ? buttonTxt("learnMore") :
+          serviceType==="downloads" ? t("downloads.title"):
+          serviceType==="games" ? buttonTxt("playGameAlt") : buttonTxt("watch")
+     ,[buttonTxt,t])
      return (
           <div className="min-w-66 w-full max-w-80 border rounded-md shadow-lg bg-card text-card-foreground p-2 flex flex-col justify-between">
                <div className="relative h-[250px]">

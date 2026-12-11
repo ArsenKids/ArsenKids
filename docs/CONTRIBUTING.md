@@ -142,4 +142,4 @@ Thanks for making ArsenKids better!
 [code-of-conduct-url]: https://github.com/ArsenKids/ArsenKids/blob/main/CODE_OF_CONDUCT.md
 
 > GitHub [@Arsen-2005](https://github.com/Arsen-2005)  · 
-> [Arsen's Website](https://arsen-2005.vercel.app)
+> [Arsen's Website](https://arsen-2005.github.io)

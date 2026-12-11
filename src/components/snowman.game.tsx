@@ -8,7 +8,7 @@ import { absoluteCDN, cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "./shadcn-ui/drawer";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "./shadcn-ui/dialog";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 import { SnowmanItems } from "@/lib/types/enums";
 
 interface SnowmanSidebarItemProps{
@@ -133,8 +133,12 @@ export function SnowmanMusicList({children, isChangingMusic, setIsChangingMusic,
                ))}
           </ul>
      )
-     const t = useTranslations("build-snowman")
-     const buttonText = useTranslations("buttons")
+     const {t} = useTranslation("christmas-games",{
+          keyPrefix: "build-snowman"
+     })
+     const {t: buttonText} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     })
      return isTablet ? (
           <Drawer open={isChangingMusic} onOpenChange={setIsChangingMusic}>
                <DrawerTrigger asChild>

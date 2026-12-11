@@ -1,10 +1,4 @@
 {
-     "index": {
-          "mainTitle": "Welcome to ArsenKids!",
-          "mainDesc": "The best education leads to the best future!",
-          "mainDescChristmas": "Merry Christmas and Happy New Year",
-          "langSwitcherLabel": "Change Language"
-     },
      "about": {
           "title": "About us",
           "description": {
@@ -48,7 +42,7 @@
                "fruit-veggies": "Fruit and Vegetables",
                "others": "Others"
           },
-          "downloadTitle": "Learning sheet \"{itemName}\""
+          "downloadTitle": "Learning sheet \"{{itemName}}\""
      },
      "contact": {
           "title": "Contact us",

@@ -1,49 +1,22 @@
 {
-     "games": {
-          "metaTitle": "Игры",
-          "metaDesc": "Интеллектуальные и интересные игры от ArsenKids",
-          "title": "Игры от ArsenKids",
-          "desc": "Здесь вы сможете поиграть в интересные и интеллектуальные игры.",
-          "startPlaying": "Давайте играть",
-          "filters": {
-               "all": "Все",
-               "puzzle": "Логический",
-               "math": "Математический",
-               "entertainment": "Развлечение"
-          },
-          "allGames": "Все игры"
+     "metaTitle": "Игры",
+     "metaDesc": "Интеллектуальные и интересные игры от ArsenKids",
+     "title": "Игры от ArsenKids",
+     "desc": "Здесь вы сможете поиграть в интересные и интеллектуальные игры.",
+     "startPlaying": "Давайте играть",
+     "filters": {
+          "all": "Все",
+          "puzzle": "Логический",
+          "math": "Математический",
+          "entertainment": "Развлечение"
      },
-     "christmas-games": {
-          "title": "Новогодние игры",
-          "desc": "Выберите любую игру"
-     },
+     "allGames": "Все игры",
      "bubbles": {
           "title": "Пузырки",
-          "bubblesPopped": "Вы лопнули {popCount, number} пузырей"
+          "bubblesPopped": "Вы лопнули {{popCount}} пузырей"
      },
      "guess-word": {
           "title": "Угадай слово"
-     },
-     "build-snowman": {
-          "title": "Построить снеговика",
-          "music": {
-               "title": "Музыка",
-               "desc": "Музыка из аудиобиблиотеки YouTube",
-               "indicator": "Музыка: {musicDetails}",
-               "turnOn": "Воспроизвести",
-               "turnOff": "Пауза",
-               "switchMusic": "Переключать музыку"
-          },
-          "parts": {
-               "eye": "Глаза",
-               "nose": "Нос",
-               "mouth": "Рот",
-               "hat": "Шляпа",
-               "hand": "Руки",
-               "button": "Пуговицы"
-          },
-          "snowmanSuccess": "Готовый снеговик скачан. Счастливого Рождества и Нового года!",
-          "snowmanError": "Снеговик не скачался. Повторите попытку позже."
      },
      "guess-number": {
           "title": "Запомните числа"
@@ -64,14 +37,14 @@
           "draw": "Ничья",
           "xWinner": "Крестики выиграл",
           "oWinner": "Нолики выиграл",
-          "upNext": "Далее: {player}",
-          "difficulty": "Сложность: {difficulty}",
+          "upNext": "Далее: {{player}}",
+          "difficulty": "Сложность: {{difficulty}}",
           "1Player": "1 игрок",
           "2Players": "2 игрока"
      },
      "memory": {
           "title": "Сопоставление пар",
-          "gameTitle": "{title} - Сопоставление пар",
+          "gameTitle": "{{title}} - Сопоставление пар",
           "pairs": {
                "birds": "Птицы",
                "domesticAnimals": "Домашние животные",
@@ -85,15 +58,14 @@
                "solarSystem": "Солнечная система",
                "christmas": "Новый год"
           },
-          "topic": "Тема: {title}",
-          "score": "Очки: {score, number}",
-          "turns": "Обороты: {turns, number}",
+          "topic": "Тема: {{title}}",
+          "score": "Очки: {{score}}",
+          "turns": "Обороты: {{turns}}",
           "chooseTopic": "Выберите тему"
      },
      "puzzle": {
           "title": "Пазл «Фигуры»",
-          "gameTitle": "Пазл «{title}»",
-          "christmasTitle": "Пазл «Новый год»",
+          "gameTitle": "Пазл «{{title}}»",
           "games": {
                "circle": "Круг",
                "diamond": "Диагональ",
@@ -107,17 +79,6 @@
                "star": "Звезда",
                "trapezoid": "Трапеция",
                "triangle": "Триугольник"
-          },
-          "christmas-games": {
-               "bell": "Колокольчики",
-               "christmas-tree": "Ёлка",
-               "gift": "Подарок",
-               "ornament": "Украшение",
-               "reindeer": "Олень",
-               "santa": "Дед мороз",
-               "sleigh": "Санки",
-               "snowman": "Снеговик",
-               "stocking": "Рождественский чулок"
           },
           "showNum": "Показать цифры",
           "chooseImage": "Выберите любую картинку",
