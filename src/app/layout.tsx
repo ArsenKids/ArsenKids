@@ -76,7 +76,7 @@ export const generateMetadata = async(): Promise<Metadata> => {
       }]
     },
     verification: {
-      google: "bVrBx7_N7HVVVrC3gk9CwfbykFwxjjIUSM_Je6SEfkE" 
+      google: "B3wgw0NpsxOO-CWE9XP1qhgbmtl-tDhXe1n1-wzaf3o" 
     }
   }
 };
